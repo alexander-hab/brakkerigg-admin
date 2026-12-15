@@ -3,29 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login</title>
+    <title>Logg inn | HAB Brakkerigg</title>
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
-    <style>
-      body { font-family: Arial, sans-serif; padding: 24px; max-width: 720px; }
-      button { padding: 10px 14px; cursor: pointer; }
-      .box { border: 1px solid #ddd; padding: 16px; border-radius: 8px; }
-      .muted { color: #555; }
-      .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
-    </style>
+    <script src="/admin/theme.js"></script>
+    <link rel="stylesheet" href="/admin/app.css" />
   </head>
   <body>
-    <h2>Innlogging</h2>
-
-    <div class="box">
-      <p class="muted" id="status">Sjekker innlogging</p>
-
-      <div class="row">
-        <button id="loginBtn">Logg inn</button>
-        <button id="logoutBtn" style="display:none">Logg ut</button>
-      </div>
-    </div>
+    <header class="app-header"><div class="header-inner"><a class="brand" href="/admin/" data-route="home" aria-label="HAB Brakkerigg, forside"><img class="logo" src="/admin/Hab.Logo.png" alt="HAB" /><span class="brand-name">Brakkerigg<small>Damåsen</small></span></a><div></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Bytt til mørk visning" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><span>Mørk visning</span></button></div></header>
+    <main class="login-wrap"><section class="card login-card" aria-labelledby="loginTitle"><div class="login-heading"><p class="eyebrow">Brakkerigg Damåsen</p><h1 id="loginTitle">Logg inn</h1><p class="page-description">Tilgang til romoversikt, booking og administrasjon.</p></div><p id="status" role="status" aria-live="polite">Sjekker innlogging</p><div class="row"><button class="btn btnPrimary" id="loginBtn" type="button">Logg inn</button><button class="btn btnGhost" id="logoutBtn" type="button" style="display:none">Logg ut</button></div></section></main>
+    <footer class="pageFooter"><span>HAB · Brakkerigg Damåsen</span><span>Utviklet av Alexander Buer</span></footer>
 
     <script>
       const elStatus = document.getElementById("status")

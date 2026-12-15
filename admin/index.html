@@ -3,625 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brakkerigg admin</title>
+    <title>Forside | HAB Brakkerigg</title>
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
-    <style>
-      :root{
-        --bg:#f6f7fb;
-        --card:#ffffff;
-        --text:#0f172a;
-        --muted:#64748b;
-        --line:#e5e7eb;
-        --shadow: 0 10px 25px rgba(15,23,42,0.06);
-        --shadow2: 0 4px 12px rgba(15,23,42,0.06);
-        --r: 14px;
-
-        --green: rgba(34,197,94,0.30);
-        --red: rgba(239,68,68,0.30);
-        --yellow: rgba(234,179,8,0.30);
-
-        --blue: rgba(59,130,246,0.30);
-        --blueBorder: rgba(29,78,216,0.35);
-      }
-
-      *{ box-sizing:border-box; }
-
-      body{
-        margin:0;
-        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-      }
-
-      .wrap{
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 22px;
-      }
-
-      .topbar{
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:14px;
-        margin-bottom: 18px;
-      }
-
-      .brand{
-        display:flex;
-        align-items:center;
-        gap:12px;
-        min-width: 240px;
-      }
-
-      .logo{
-        height: 34px;
-        width:auto;
-        display:block;
-        object-fit:contain;
-      }
-
-      .title{
-        display:flex;
-        flex-direction:column;
-        gap:2px;
-      }
-
-      .title h1{
-        font-size: 16px;
-        margin:0;
-        font-weight: 800;
-        letter-spacing: 0.2px;
-      }
-
-      .title div{
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .actions{
-        display:flex;
-        align-items:center;
-        gap:10px;
-        flex-wrap:wrap;
-        justify-content:flex-end;
-      }
-
-      .who{
-        font-size: 12px;
-        color: var(--muted);
-        padding: 8px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: #fff;
-      }
-
-      .badge{
-        font-size: 12px;
-        color: #0f172a;
-        padding: 8px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: #fff;
-        display:none;
-      }
-
-      .adminOnly{ display: none; }
-      body.is-admin .adminOnly{ display: table-cell; }
-      .adminOnlyBlock{ display: none; }
-      body.is-admin .adminOnlyBlock{ display: block; }
-
-      .btn{
-        appearance:none;
-        border: 1px solid var(--line);
-        background: #fff;
-        color: var(--text);
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-weight: 700;
-        cursor:pointer;
-        box-shadow: var(--shadow2);
-      }
-
-      .pageFooter{
-        display:flex;
-        justify-content:center;
-        padding: 6px 22px 18px;
-      }
-
-      .footerCredit{
-        font-size: 10px;
-        color: var(--muted);
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 4px 10px;
-        box-shadow: var(--shadow2);
-      }
-
-      .btn:hover{ filter: brightness(0.98); }
-      .btn:active{ transform: translateY(1px); }
-
-      .btnPrimary{
-        background: #0f172a;
-        color: #fff;
-        border-color:#0f172a;
-      }
-
-      .btnDanger{
-        background: #fff;
-        border-color: rgba(239,68,68,0.35);
-        color: #b91c1c;
-      }
-
-      .btnGhost{
-        background:#fff;
-        border-color: var(--line);
-        box-shadow:none;
-      }
-
-      .btnSmall{
-        padding: 6px 10px;
-        border-radius: 10px;
-        font-weight: 800;
-        box-shadow: none;
-      }
-
-       .statusCell{
-        display:flex;
-        align-items:center;
-        gap:8px;
-        flex-wrap:wrap;
-      }
-
-      .msg{
-        margin: 0 0 14px 0;
-        padding: 10px 12px;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-        background: #fff;
-        color: var(--text);
-        box-shadow: var(--shadow2);
-        display:none;
-      }
-
-      .grid{
-        display:grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-      }
-
-      .card{
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--r);
-        box-shadow: var(--shadow);
-        padding: 14px;
-      }
-
-      .cardHead{
-        display:flex;
-        align-items:baseline;
-        justify-content:space-between;
-        gap: 12px;
-        margin-bottom: 10px;
-      }
-
-      .cardHead h2{
-        font-size: 14px;
-        margin: 0;
-        font-weight: 900;
-        letter-spacing: 0.2px;
-      }
-
-      .cardHead .hint{
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .muted{
-        color: var(--muted);
-        font-size: 12px;
-        margin: 0;
-      }
-
-      #availabilityCard > .muted{ margin: 12px 0; }
-      .availabilityReasonField{ margin-top: 14px; }
-      .availabilityReasonField textarea{ min-height: 88px; resize: vertical; }
-      .blockedRoomsSection{ margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-      .blockedRoomsTitle{ margin: 0 0 12px; font-size: 13px; color: var(--muted); }
-      .blockedRoomsList{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-      .blockedRoom{
-        display: grid;
-        grid-template-columns: 88px minmax(0, 1fr) auto;
-        gap: 14px;
-        align-items: start;
-        padding: 14px;
-        border: 1px solid #dbeafe;
-        border-radius: 10px;
-        background: #f8fbff;
-      }
-      .blockedRoomCode{ color: #1e40af; font-size: 14px; font-weight: 800; padding-top: 7px; }
-      .blockedRoomReason{ margin: 0; padding-top: 7px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .blockedRoomActions{ display: flex; gap: 8px; flex-wrap: wrap; }
-      @media (max-width: 640px){
-        .blockedRoom{ grid-template-columns: minmax(0, 1fr); gap: 8px; }
-        .blockedRoomCode, .blockedRoomReason{ padding-top: 0; }
-      }
-
-      .contractNotice{
-        margin-top: 8px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .contractActions{
-        margin-top: 8px;
-        display:flex;
-        flex-wrap:wrap;
-        gap: 8px;
-      }
-
-      .warnText{
-        margin-top: 8px;
-        color: #b91c1c;
-        font-size: 12px;
-        display: none;
-      }
-
-      .mapWrap{ position: relative; width: 100%; max-width: 1100px; }
-      .mapImg{
-        width: 100%;
-        height: auto;
-        display:block;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-      }
-      .mapLayer{ position:absolute; inset:0; }
-
-      .unitBox{
-        position:absolute;
-        border-radius: 2px;
-        cursor:pointer;
-        pointer-events:auto;
-        border: 1px solid rgba(2,6,23,0.12);
-      }
-
-      .unitGreen{ background: var(--green); }
-      .unitRed{ background: var(--red); }
-      .unitBlue{ background: var(--blue); border-color: var(--blueBorder); }
-      .unitYellow{ background: var(--yellow); }
-
-      .washBox{
-        position:absolute;
-        border-radius: 2px;
-        pointer-events:none;
-        border: 1px solid rgba(2,6,23,0.10);
-        background: transparent;
-        display:flex;
-        align-items:flex-end;
-        justify-content:flex-start;
-        padding: 2px 3px;
-        overflow:hidden;
-      }
-
-      .washBlue{
-        background: var(--blue);
-        border-color: var(--blueBorder);
-      }
-
-      .washTag{
-        font-size: 10px;
-        font-weight: 800;
-        color: #0b2a6b;
-        background: rgba(255,255,255,0.75);
-        border: 1px solid rgba(29,78,216,0.20);
-        border-radius: 6px;
-        padding: 1px 5px;
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-
-      .tableWrap{
-        overflow:auto;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-      }
-
-      table{
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 980px;
-        background:#fff;
-      }
-
-      thead th{
-        position: sticky;
-        top: 0;
-        background: #fbfbfd;
-        z-index: 1;
-        font-size: 12px;
-        color: #334155;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-
-      th, td{
-        text-align:left;
-        border-top: 1px solid var(--line);
-        padding: 10px 10px;
-        vertical-align: top;
-        font-size: 13px;
-      }
-
-      tbody tr:hover{
-        background: #fafafa;
-      }
-
-      .pill{
-        display:inline-flex;
-        align-items:center;
-        gap:8px;
-        padding: 6px 10px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background:#fff;
-        font-size: 12px;
-        color: #0f172a;
-        white-space: nowrap;
-      }
-
-      .dot{
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: #94a3b8;
-      }
-
-      .pillGreen .dot{ background: #22c55e; }
-      .pillRed .dot{ background: #ef4444; }
-      .pillYellow .dot{ background: #eab308; }
-
-      .legend{
-        display:flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin: 0 0 12px 0;
-        padding: 0;
-        list-style: none;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .legend li{
-        display:flex;
-        align-items:center;
-        gap: 6px;
-      }
-
-      .legendSwatch{
-        width: 12px;
-        height: 12px;
-        border-radius: 3px;
-        border: 1px solid rgba(2,6,23,0.15);
-      }
-
-      .legendGreen{ background: var(--green); }
-      .legendYellow{ background: var(--yellow); }
-      .legendRed{ background: var(--red); }
-      .legendBlue{ background: var(--blue); }
-
-      label{
-        display:block;
-        font-size: 12px;
-        color: #334155;
-        margin-bottom: 6px;
-        font-weight: 700;
-      }
-
-      input, select, textarea{
-        width:100%;
-        padding: 10px 10px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        font-size: 14px;
-        background: #fff;
-        outline: none;
-      }
-
-      textarea{ min-height: 40px; resize: vertical; }
-
-      input:focus, select:focus, textarea:focus{
-        border-color: rgba(15,23,42,0.35);
-        box-shadow: 0 0 0 4px rgba(15,23,42,0.08);
-      }
-
-      .formGrid{
-        display:grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-
-      .priceOutput{
-        padding: 10px 10px;
-        border: 1px dashed var(--line);
-        border-radius: 10px;
-        background: #f8fafc;
-        font-size: 14px;
-        color: #0f172a;
-      }
-
-      .formActions{
-        margin-top: 12px;
-        display:flex;
-        gap:10px;
-        align-items:center;
-        justify-content:flex-start;
-        flex-wrap:wrap;
-      }
-
-      .reportBox{
-        margin-top: 14px;
-        border: 1px dashed var(--line);
-        border-radius: 12px;
-        padding: 12px;
-        background: #fbfbfd;
-      }
-
-      .reportBox h3{
-        margin: 0 0 6px 0;
-        font-size: 13px;
-        font-weight: 900;
-      }
-
-      .reportBox .hint{
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 10px;
-      }
-
-      .upLine{
-        display:flex;
-        gap: 8px;
-        align-items:center;
-        justify-content:space-between;
-        margin-bottom: 6px;
-      }
-
-      .upText{
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 360px;
-        color:#0f172a;
-      }
-
-      .priceCell{
-        text-align: right;
-        white-space: nowrap;
-        color:#0f172a;
-      }
-
-      .kpi{
-        margin: 10px 0 12px 0;
-        padding: 10px 12px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: #fbfbfd;
-        color: #0f172a;
-        font-weight: 800;
-        font-size: 13px;
-      }
-
-      .split{
-        display:grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .reqTable{
-        min-width: 980px;
-      }
-
-      .reqSuccess{
-        display:none;
-        margin: 8px 0 0 0;
-        padding: 8px 10px;
-        border-radius: 10px;
-        border: 1px solid rgba(34,197,94,0.4);
-        background: rgba(34,197,94,0.15);
-        color: #166534;
-        font-size: 12px;
-        font-weight: 800;
-        width: fit-content;
-      }
-
-       .modalOverlay{
-        position: fixed;
-        inset: 0;
-        background: rgba(15,23,42,0.45);
-        display:none;
-        align-items:center;
-        justify-content:center;
-        z-index: 50;
-        padding: 18px;
-      }
-
-      .modalOverlay.open{
-        display:flex;
-      }
-
-      .modalCard{
-        width: min(720px, 100%);
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: var(--shadow);
-        padding: 14px;
-      }
-
-      .modalTitle{
-        margin: 0;
-        font-size: 16px;
-        font-weight: 900;
-      }
-
-      .modalHint{
-        margin: 4px 0 12px 0;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .modalError{
-        margin: 8px 0 0 0;
-        font-size: 12px;
-        color: #b91c1c;
-        font-weight: 700;
-        min-height: 16px;
-      }
-
-      @media (max-width: 860px){
-        .formGrid{ grid-template-columns: 1fr; }
-        .actions{ justify-content:flex-start; }
-        .topbar{ flex-direction:column; align-items:flex-start; }
-        table{ min-width: 900px; }
-      }
-
-      @media print{
-        body{ background:#fff; }
-        .topbar, .msg, #refreshBtn, #logoutBtn, #printWashBtn, .noPrint{ display:none !important; }
-        .card{ box-shadow:none; border: 1px solid #ddd; }
-      }
-    </style>
+    <script src="/admin/theme.js"></script>
+    <link rel="stylesheet" href="/admin/app.css" />
   </head>
 
   <body>
-    <div class="wrap">
-      <div class="topbar">
-        <div class="brand">
-          <img class="logo" src="/admin/Hab.Logo.png" alt="HAB" />
-          <div class="title">
-            <h1>Brakkerigg</h1>
-            <div>Oversikt, vask og booking</div>
-          </div>
-        </div>
-
+    <a class="skip-link" href="#mainContent">Gå til innhold</a>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/admin/" data-route="home" aria-label="HAB Brakkerigg, forside"><img class="logo" src="/admin/Hab.Logo.png" alt="HAB" /><span class="brand-name">Brakkerigg<small>Damåsen</small></span></a>
         <div class="actions">
-          <span class="badge" id="reqBadge"></span>
           <span class="who" id="who"></span>
-          <button class="btn" id="refreshBtn" type="button">Oppdater</button>
-          <button class="btn btnDanger" id="logoutBtn" type="button">Logg ut</button>
+          <a class="badge" id="reqBadge" href="/admin/foresporsler/" data-route="foresporsler"></a>
+          <button class="btn btnGhost" id="refreshBtn" type="button">Oppdater</button>
+          <button class="btn btnGhost" id="logoutBtn" type="button">Logg ut</button>
         </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Bytt til mørk visning" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><span>Mørk visning</span></button>
       </div>
-
-      <div class="msg" id="msg"></div>
+    </header>
+    <main class="wrap" id="mainContent" tabindex="-1">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Du er her" hidden><a href="/admin/" data-route="home">Forside</a><span aria-hidden="true">/</span><span id="breadcrumbCurrent" aria-current="page"></span></nav>
+      <div class="page-heading"><p class="eyebrow" id="pageEyebrow">Rom og utleie</p><h1 id="pageTitle" tabindex="-1">Brakkerigg Damåsen</h1><p class="page-description" id="pageDescription">Rom, leieforhold og daglig drift — samlet på ett sted.</p></div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
 
       <div class="grid">
-        <div class="card">
+        <div class="card" id="mapCard" hidden>
           <div class="cardHead">
             <h2>Kart</h2>
             <div class="hint">Klikk på et rom</div>
@@ -632,16 +44,13 @@
             <li><span class="legendSwatch legendRed"></span> Utleid</li>
             <li id="unavailableMapLegend" style="display:none"><span class="legendSwatch legendBlue"></span> Utilgjengelig</li>
           </ul>
-          <div class="mapWrap" id="mapWrap">
-            <img class="mapImg" src="/admin/kart.png" alt="Kart over enheter" />
-            <div class="mapLayer" id="mapLayer"></div>
-          </div>
+          <div class="map-scroll"><div class="mapWrap" id="mapWrap"><div class="mapBase" data-floorplan></div><div class="mapLayer" id="mapLayer"></div></div></div><p class="map-caption">Skjematisk plantegning. Romrekkefølgen er vist per etasje. På små skjermer kan du bla sidelengs i kartet.</p>
         </div>
 
-        <div class="card">
+        <div class="card" id="overviewCard" hidden>
           <div class="cardHead">
-            <h2>Oversikt</h2>
-            <div class="hint">Endringer krever admin</div>
+            <h2>Leieforhold og romstatus</h2>
+            <div class="hint">Aktive og kommende leieforhold</div>
           </div>
 
           <div class="tableWrap">
@@ -667,10 +76,10 @@
           </div>
         </div>
 
-        <div class="card" id="bookingCard">
+        <div class="card" id="bookingCard" hidden>
           <div class="cardHead">
             <h2>Ny booking</h2>
-            <div class="hint">Kun admin</div>
+            <div class="hint">Administrator</div>
           </div>
 
           <p class="muted">Pris: 1-3 uker koster 2500 kr per uke. 4 uker eller mer koster 2100 kr per uke (8400kr per måned).</p>
@@ -738,7 +147,7 @@
           </div>
         </div>
 
-        <div class="card" id="washCard">
+        <div class="card" id="washCard" hidden>
           <div class="cardHead">
             <h2 id="washTitle">Vasking</h2>
             <div class="hint">Plan for uka</div>
@@ -751,13 +160,10 @@
             <div class="hint">Blå betyr vask denne uka</div>
           </div>
 
-          <div class="mapWrap" id="washMapWrap">
-            <img class="mapImg" src="/admin/kart.png" alt="Vaskekart" />
-            <div class="mapLayer" id="washMapLayer"></div>
-          </div>
+          <div class="map-scroll"><div class="mapWrap" id="washMapWrap"><div class="mapBase" data-floorplan></div><div class="mapLayer" id="washMapLayer"></div></div></div><p class="map-caption">Skjematisk plantegning. Romrekkefølgen er vist per etasje. På små skjermer kan du bla sidelengs i kartet.</p>
 
           <div class="formActions" style="margin-top:10px">
-            <button class="btn btnGhost" type="button" id="printWashBtn">Print ut vaske plan</button>
+            <button class="btn btnGhost" type="button" id="printWashBtn">Last ned vaskeplan (PDF)</button>
           </div>
 
           <div class="cardHead" style="margin-top:12px">
@@ -779,10 +185,10 @@
           </div>
         </div>
 
-        <div class="card" id="requestCard">
+        <div class="card" id="requestCard" hidden>
           <div class="cardHead">
-            <h2>Forespør booking</h2>
-            <div class="hint">Sendes til admin</div>
+            <h2>Send bookingforespørsel</h2>
+            <div class="hint">Behandles av administrator</div>
           </div>
 
           <p class="muted">Pris: 1-3 uker koster 2500 kr per uke. 4 uker eller mer koster 2100 kr per uke (8400kr per måned).</p>
@@ -809,7 +215,7 @@
               </div>
             </div>
 
-            <div class="warnText" id="reqDateWarning">NB bookinger kan bare gjøres fra Mandag-Mandag.</div>
+            <div class="warnText" id="reqDateWarning">Leieperioden må gå fra mandag til mandag i hele uker.</div>
             <div style="margin-top:12px" class="tableWrap">
               <table class="reqTable">
                 <thead>
@@ -835,10 +241,10 @@
           </form>
         </div>
 
-        <div class="card" id="adminRequestsCard">
+        <div class="card" id="adminRequestsCard" hidden>
           <div class="cardHead">
             <h2>Forespurte bookinger</h2>
-            <div class="hint">Kun admin</div>
+            <div class="hint">Administrator</div>
           </div>
 
           <div class="tableWrap">
@@ -861,10 +267,10 @@
           </div>
         </div>
 
-        <div class="card adminOnlyBlock" id="availabilityCard">
+        <div class="card adminOnlyBlock" id="availabilityCard" hidden>
           <div class="cardHead">
             <h2>Tilgjengelighet for rom</h2>
-            <div class="hint">Kun admin</div>
+            <div class="hint">Administrator</div>
           </div>
           <p class="muted">Sperr rom som ikke er klare for utleie, og legg gjerne inn årsaken. Du ser rommene i blått på kartet. Andre brukere ser dem som utleid og kan ikke booke dem.</p>
           <form id="availabilityForm">
@@ -894,11 +300,11 @@
           <p id="availabilityMessage" role="status" aria-live="polite"></p>
         </div>
       </div>
-    </div>
+    </main>
 
     <div class="modalOverlay" id="bookingEditModal" aria-hidden="true">
-      <div class="modalCard">
-        <h3 class="modalTitle">Rediger booking</h3>
+      <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="bookingEditTitle">
+        <h3 class="modalTitle" id="bookingEditTitle">Rediger booking</h3>
         <p class="modalHint" id="bookingEditHint">Velg booking og oppdater feltene før du bekrefter.</p>
         <form id="bookingEditForm">
           <div class="formGrid">
@@ -942,10 +348,9 @@
       </div>
     </div>
 
-    <footer class="pageFooter">
-      <div class="footerCredit">Utviklet av Alexander Buer</div>
-    </footer>
+    <footer class="pageFooter"><span>HAB · Brakkerigg Damåsen</span><span class="footerCredit">Utviklet av Alexander Buer</span></footer>
 
+    <script src="/admin/ui.js"></script>
     <script>
       const elMsg = document.getElementById("msg")
       const elTbody = document.getElementById("tbody")
@@ -1498,93 +903,7 @@
         elTbody.appendChild(tr)
       }
 
-      const ROW_1ETG_TOP = [101,103,105,107,109,111,113,115,117,119,121]
-      const ROW_1ETG_BOT = [102,104,106,108,110,112,114,116,118,120,122]
-      const ROW_2ETG_TOP = [201,203,205,207,209,211,213,215,217,219,221]
-      const ROW_2ETG_BOT = [202,204,206,208,210,212,214,216,218,220,222]
-
-      const UNIT_POS = {
-        "101": { x: 38.55, y: 56.15 }, "102": { x: 38.55, y: 70.77 },
-        "103": { x: 43.09, y: 55.75 }, "104": { x: 43.27, y: 70.64 },
-        "105": { x: 47.73, y: 56.01 }, "106": { x: 47.64, y: 70.77 },
-        "107": { x: 52.91, y: 56.15 }, "108": { x: 52.82, y: 70.77 },
-        "109": { x: 58.00, y: 56.01 }, "110": { x: 57.73, y: 70.64 },
-        "111": { x: 63.18, y: 56.15 }, "112": { x: 63.18, y: 70.77 },
-        "113": { x: 67.82, y: 56.28 }, "114": { x: 68.00, y: 71.04 },
-        "115": { x: 73.09, y: 56.28 }, "116": { x: 73.00, y: 71.04 },
-        "117": { x: 78.55, y: 56.15 }, "118": { x: 78.36, y: 71.04 },
-        "119": { x: 84.18, y: 56.01 }, "120": { x: 84.18, y: 70.77 },
-        "121": { x: 90.27, y: 56.55 }, "122": { x: 90.18, y: 70.90 },
-
-        "201": { x: 37.82, y: 9.61 },  "202": { x: 37.64, y: 24.10 },
-        "203": { x: 42.27, y: 9.74 },  "204": { x: 42.64, y: 24.10 },
-        "205": { x: 47.00, y: 9.88 },  "206": { x: 47.00, y: 23.97 },
-        "207": { x: 52.27, y: 10.01 }, "208": { x: 52.00, y: 23.97 },
-        "209": { x: 57.27, y: 9.88 },  "210": { x: 57.18, y: 24.10 },
-        "211": { x: 62.36, y: 9.88 },  "212": { x: 62.00, y: 24.10 },
-        "213": { x: 67.00, y: 9.61 },  "214": { x: 67.27, y: 24.50 },
-        "215": { x: 72.36, y: 9.74 },  "216": { x: 72.09, y: 24.24 },
-        "217": { x: 77.73, y: 9.74 },  "218": { x: 77.45, y: 24.63 },
-        "219": { x: 83.73, y: 9.88 },  "220": { x: 83.27, y: 24.37 },
-        "221": { x: 89.27, y: 9.74 },  "222": { x: 89.36, y: 24.50 }
-      }
-
-      function avg(nums) {
-        if (!nums.length) return null
-        let s = 0
-        for (const n of nums) s += n
-        return s / nums.length
-      }
-
-      function xyFor(code) {
-        const p = UNIT_POS[String(code)]
-        if (!p || typeof p.x !== "number" || typeof p.y !== "number") return null
-        return p
-      }
-
-      function buildRectsFromCenters(rowTop, rowBot) {
-        const cols = Math.max(rowTop.length, rowBot.length)
-        if (!cols) return {}
-
-        const xCenters = []
-        for (let i = 0; i < cols; i++) {
-          const a = xyFor(rowTop[i])
-          const b = xyFor(rowBot[i])
-          const xs = []
-          if (a) xs.push(a.x)
-          if (b) xs.push(b.x)
-          const x = avg(xs)
-          if (x == null) return {}
-          xCenters.push(x)
-        }
-
-        const yTop = avg(rowTop.map(c => xyFor(c)).filter(Boolean).map(p => p.y))
-        const yBot = avg(rowBot.map(c => xyFor(c)).filter(Boolean).map(p => p.y))
-        if (yTop == null || yBot == null) return {}
-
-        const yMid = (yTop + yBot) / 2
-        const yTopOuter = 2 * yTop - yMid
-        const yBotOuter = 2 * yBot - yMid
-
-        const xWalls = []
-        xWalls.push(xCenters[0] - (xCenters[1] - xCenters[0]) / 2)
-        for (let i = 0; i < cols - 1; i++) {
-          xWalls.push((xCenters[i] + xCenters[i + 1]) / 2)
-        }
-        xWalls.push(xCenters[cols - 1] + (xCenters[cols - 1] - xCenters[cols - 2]) / 2)
-
-        const rects = {}
-        for (let i = 0; i < cols; i++) {
-          const left = xWalls[i]
-          const right = xWalls[i + 1]
-          const w = right - left
-          const ct = rowTop[i]
-          const cb = rowBot[i]
-          if (ct != null) rects[String(ct)] = { left, top: yTopOuter, width: w, height: (yMid - yTopOuter) }
-          if (cb != null) rects[String(cb)] = { left, top: yMid, width: w, height: (yBotOuter - yMid) }
-        }
-        return rects
-      }
+      const UNIT_RECT = window.HabUi.roomRects
 
       function clampRect(r) {
         const left = Math.max(0, Math.min(100, r.left))
@@ -1593,12 +912,6 @@
         const height = Math.max(0, Math.min(100 - top, r.height))
         return { left, top, width, height }
       }
-
-      const UNIT_RECT = Object.assign(
-        {},
-        buildRectsFromCenters(ROW_1ETG_TOP, ROW_1ETG_BOT),
-        buildRectsFromCenters(ROW_2ETG_TOP, ROW_2ETG_BOT)
-      )
 
       function renderMap(rows) {
         elMapLayer.innerHTML = ""
@@ -1609,7 +922,10 @@
           if (!raw) continue
           const rect = clampRect(raw)
 
-          const box = document.createElement("div")
+          const box = document.createElement("button")
+          box.type = "button"
+          box.textContent = code
+          box.setAttribute("aria-label", "Rom " + code + ": " + statusPill(r).textContent)
           box.className = "unitBox " + unitMapColorClass(r)
 
           box.style.left = rect.left.toFixed(4) + "%"
@@ -1800,7 +1116,7 @@
             })
           }
 
-          const canvas = await html2canvas(mapEl, { scale: 2, useCORS: true, backgroundColor: "#ffffff" })
+          const canvas = await html2canvas(mapEl, { scale: 2, useCORS: true, backgroundColor: "#ffffff", onclone: doc => window.HabUi.preparePrintClone(doc) })
           const imgData = canvas.toDataURL("image/png")
 
           const { jsPDF } = window.jspdf
@@ -2036,6 +1352,7 @@
         document.querySelectorAll(".adminOnlyBlock").forEach((el) => {
           el.style.display = isAdmin ? "block" : "none"
         })
+        window.HabUi.setRole(isAdmin)
       }
 
       function updateAvailabilityControl() {
@@ -2206,6 +1523,7 @@
             ? payload
             : (Array.isArray(payload?.rows) ? payload.rows : [])
           unitRows = rows
+          window.HabUi.setData(unitRows)
 
           setMsg("")
           clearTable()
@@ -2674,6 +1992,7 @@
             if (st === "pending" || st === "new" || st === "ny") pending++
           }
 
+          window.HabUi.setPendingCount(pending)
           if (pending > 0) {
             elReqBadge.textContent = "Forespørsler: " + pending
             elReqBadge.style.display = "inline-flex"
